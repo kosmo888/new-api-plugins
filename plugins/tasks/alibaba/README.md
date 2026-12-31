@@ -30,7 +30,7 @@ Use Alibaba Cloud Bailian or QwenCloud to transcribe speech with Qwen Audio, gen
 
 The Wan video models are `happywan`, `wan3.0-video`, `wan3.0-video-prime`, `wan2.7-t2v`, `wan2.7-i2v`, `wan2.6-t2v`, `wan2.6-t2v-us`, `wan2.6-i2v`, `wan2.6-i2v-flash`, `wan2.6-i2v-us`, `wan2.5-t2v-preview`, `wan2.5-i2v-preview`, `wan2.2-t2v-plus`, `wan2.2-i2v-flash`, `wan2.2-i2v-plus`, `wan2.2-kf2v-flash`, `wan2.2-s2v`, `wanx2.1-t2v-plus`, `wanx2.1-t2v-turbo`, `wanx2.1-i2v-plus` and `wanx2.1-i2v-turbo`.
 The Wan image models are `wan2.7-image-pro`, `wan2.7-image`, `wan2.6-image`, `wan2.6-t2i`, `wan2.5-t2i-preview`, `wan2.2-t2i-flash`, `wan2.2-t2i-plus`, `wanx2.1-t2i-turbo`, `wanx2.1-t2i-plus`, `wanx2.0-t2i-turbo`, `wan2.5-i2i-preview` and `wanx2.1-imageedit`.
-The Qwen-Image models are `qwen-image`, `qwen-image-plus`, `qwen-image-max`, `qwen-image-2.0`, `qwen-image-2.0-pro`, `qwen-image-3.0`, `qwen-image-3.0-pro`, `qwen-image-edit`, `qwen-image-edit-plus` and `qwen-image-edit-max`. The Z-Image model is `z-image-turbo`.
+The Qwen-Image models are `qwen-image`, `qwen-image-plus`, `qwen-image-max`, `qwen-image-2.0`, `qwen-image-2.0-pro`, `qwen-image-3.0`, `qwen-image-3.0-pro`, `qwen-image-3.5`, `qwen-image-edit`, `qwen-image-edit-plus` and `qwen-image-edit-max`. The Z-Image model is `z-image-turbo`.
 Dated snapshots such as `wan2.7-t2v-2026-04-25` and `qwen-image-2.0-pro-2026-03-03` behave like their base model.
 
 Video clients poll `GET /v1/videos/{task_id}` and download the file from `GET /v1/videos/{task_id}/content`.
@@ -57,8 +57,8 @@ Image models have these price fields.
 
 - "Image generation unit price" is charged per image. The gateway holds the requested `n`, or `max_images` for interleaved output, and settles on the number of images DashScope returns.
 - "Whether prompt rewriting is enabled" gives `z-image-turbo` requests that turn on `prompt_extend` their own price.
-- "Output image tier" gives 1K and 2K output their own prices on `qwen-image-3.0` and `qwen-image-3.0-pro`. The gateway estimates the tier from `size`, holds 2K when `size` is missing, and settles on DashScope's report.
-- "Input image unit price" is charged per input image on `qwen-image-3.0` and `qwen-image-3.0-pro`. The gateway counts the request's images and settles on the count DashScope reports.
+- "Output image tier" gives 1K and 2K output their own prices on `qwen-image-3.0`, `qwen-image-3.0-pro` and `qwen-image-3.5`. The gateway estimates the tier from `size`, holds 2K when `size` is missing, and settles on DashScope's report.
+- "Input image unit price" is charged per input image on `qwen-image-3.0`, `qwen-image-3.0-pro` and `qwen-image-3.5`. The gateway counts the request's images and settles on the count DashScope reports.
 
 ## Example
 
@@ -85,5 +85,6 @@ curl -o video.mp4 https://your-gateway.example.com/v1/videos/{task_id}/content \
 - A duration of `-1` lets Wan 3.0 or `happywan` choose the length. Other models refuse it.
 - `happywan` accepts 2 to 45 seconds at 480p, 720p or 1080p. The defaults are 5 seconds and 1080p. You can send a first frame, a last frame or both. For reference media instead of frames, supply up to 50 images, 10 videos and 10 audio clips.
 - `/v1/videos` takes images as URLs. File uploads are refused.
+- `qwen-image-3.5` accepts up to ten reference images and an `n` of up to six. Image requests can use `consistent_edit` and `force_rgba`.
 - The OpenAI Images API answers with all images at once and refuses `stream`. An uploaded image is at most 10 MiB.
 - Qwen-Image and Z-Image models use the synchronous `multimodal-generation` path. The earlier Wan image models on `text2image` and `image2image` run as tasks.

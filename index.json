@@ -50,6 +50,7 @@
             "qwen-image-2.0-pro",
             "qwen-image-3.0",
             "qwen-image-3.0-pro",
+            "qwen-image-3.5",
             "qwen-image-edit",
             "qwen-image-edit-plus",
             "qwen-image-edit-max",
@@ -85,6 +86,7 @@
             "qwen-image-2.0-pro",
             "qwen-image-3.0",
             "qwen-image-3.0-pro",
+            "qwen-image-3.5",
             "qwen-image-edit",
             "qwen-image-edit-plus",
             "qwen-image-edit-max",
@@ -373,6 +375,7 @@
             "qwen-image-2.0-pro",
             "qwen-image-3.0",
             "qwen-image-3.0-pro",
+            "qwen-image-3.5",
             "qwen-image-edit",
             "qwen-image-edit-plus",
             "qwen-image-edit-max",
@@ -444,6 +447,7 @@
             "qwen-image-2.0-pro",
             "qwen-image-3.0",
             "qwen-image-3.0-pro",
+            "qwen-image-3.5",
             "qwen-image-edit",
             "qwen-image-edit-plus",
             "qwen-image-edit-max",
@@ -600,7 +604,8 @@
         {
           "models": [
             "qwen-image-3.0",
-            "qwen-image-3.0-pro"
+            "qwen-image-3.0-pro",
+            "qwen-image-3.5"
           ],
           "schema": {
             "image_count": {
@@ -974,6 +979,7 @@
         "qwen-image-2.0-pro",
         "qwen-image-3.0",
         "qwen-image-3.0-pro",
+        "qwen-image-3.5",
         "qwen-image-edit",
         "qwen-image-edit-plus",
         "qwen-image-edit-max",
@@ -993,8 +999,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.6.0",
+      "latest": "1.7.0",
       "versions": [
+        {
+          "version": "1.7.0",
+          "path": "plugins/tasks/alibaba/1.7.0/plugin.js",
+          "sha256": "58f2e06c677f65f27514689aebbc7811ccf176769f8b28a0afa028d46bdbce8c",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/alibaba/README.md",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/alibaba/README.zh-CN.md",
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/alibaba/1.7.0/CHANGELOG.md",
+            "sha256": "a6ccce079353feea3a7c51a8ab9648569de010222153eb81769bb641a8ee2607",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/alibaba/1.7.0/CHANGELOG.zh-CN.md",
+                "sha256": "93b58499ba908632867f22fe281acd31a9e12d0fc91bdd0d012dfd381738c9ad"
+              }
+            }
+          }
+        },
         {
           "version": "1.6.0",
           "path": "plugins/tasks/alibaba/1.6.0/plugin.js",
@@ -1003,11 +1036,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           },
@@ -1030,11 +1063,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           },
@@ -1057,11 +1090,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           },
@@ -1084,11 +1117,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           },
@@ -1111,11 +1144,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           },
@@ -1138,11 +1171,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           },
@@ -1165,11 +1198,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           },
@@ -1192,11 +1225,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           }
@@ -1209,11 +1242,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           }
@@ -1226,11 +1259,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           }
@@ -1243,11 +1276,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "sha256": "a8defdac65842a3cc826329ec2a4d34f92e3ca32dfe7917db046f5e6eebd85e0",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+                "sha256": "d8ac2fed3d2e18cacdbfe945acc4a900b81429d073bb4ca609fc1413754b7399"
               }
             }
           }
@@ -1403,7 +1436,17 @@
             "doubao-seedance-2-0-260128",
             "doubao-seedance-2-0-fast-260128",
             "doubao-seedance-2-0-mini-260615",
-            "doubao-seedance-2-5-260628"
+            "doubao-seedance-2-5-260628",
+            "doubao-seedance-2-5-flash-261115",
+            "doubao-seedance-2-6-261215",
+            "doubao-seedance-2-6-flash-261215",
+            "dreamina-seedance-2-0-260128",
+            "dreamina-seedance-2-0-fast-260128",
+            "dreamina-seedance-2-0-mini-260615",
+            "dreamina-seedance-2-5-260628",
+            "dreamina-seedance-2-5-flash-261115",
+            "dreamina-seedance-2-6-261215",
+            "dreamina-seedance-2-6-flash-261215"
           ]
         },
         {
@@ -1415,7 +1458,9 @@
             "doubao-seedream-5-0-lite-260128",
             "doubao-seedream-5-0-260128",
             "doubao-seedream-4-5-251128",
-            "doubao-seedream-4-0-250828"
+            "doubao-seedream-4-0-250828",
+            "dola-seedream-5-0-pro-260628",
+            "dola-seedream-5-5-261028"
           ]
         }
       ],
@@ -1670,7 +1715,10 @@
         },
         {
           "models": [
-            "doubao-seedance-2-0-260128"
+            "doubao-seedance-2-0-260128",
+            "doubao-seedance-2-5-260628",
+            "dreamina-seedance-2-0-260128",
+            "dreamina-seedance-2-5-260628"
           ],
           "schema": {
             "resolution": {
@@ -1778,7 +1826,11 @@
         {
           "models": [
             "doubao-seedance-2-0-fast-260128",
-            "doubao-seedance-2-0-mini-260615"
+            "doubao-seedance-2-0-mini-260615",
+            "doubao-seedance-2-5-flash-261115",
+            "dreamina-seedance-2-0-fast-260128",
+            "dreamina-seedance-2-0-mini-260615",
+            "dreamina-seedance-2-5-flash-261115"
           ],
           "schema": {
             "resolution": {
@@ -1859,7 +1911,103 @@
         },
         {
           "models": [
-            "doubao-seedance-2-5-260628"
+            "doubao-seedance-2-6-261215",
+            "dreamina-seedance-2-6-261215"
+          ],
+          "schema": {
+            "resolution": {
+              "enum": [
+                "720p",
+                "1080p",
+                "4k"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              },
+              "enumLabels": {
+                "1080p": {
+                  "en": "1080p",
+                  "zh": "1080p"
+                },
+                "4k": {
+                  "en": "4k",
+                  "zh": "4k"
+                },
+                "720p": {
+                  "en": "720p",
+                  "zh": "720p"
+                }
+              }
+            },
+            "tokens": {
+              "type": "number",
+              "unit": "token",
+              "description": {
+                "en": "Billing token unit price",
+                "zh": "计费 Token 单价"
+              }
+            },
+            "video_input": {
+              "enum": [
+                "none",
+                "video"
+              ],
+              "description": {
+                "en": "Reference video input",
+                "zh": "参考视频输入"
+              },
+              "enumLabels": {
+                "none": {
+                  "en": "No reference video",
+                  "zh": "无参考视频"
+                },
+                "video": {
+                  "en": "With reference video",
+                  "zh": "有参考视频"
+                }
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "resolution": "720p",
+                "tokens": 108000,
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "resolution": "1080p",
+                "tokens": 243000,
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "4k · 5s",
+              "facts": {
+                "resolution": "4k",
+                "tokens": 972000,
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "720p · 5s (+4s 输入视频)",
+              "facts": {
+                "resolution": "720p",
+                "tokens": 194400,
+                "video_input": "video"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "doubao-seedance-2-6-flash-261215",
+            "dreamina-seedance-2-6-flash-261215"
           ],
           "schema": {
             "resolution": {
@@ -1954,8 +2102,133 @@
         {
           "models": [
             "doubao-seedream-5-5-261028",
+            "dola-seedream-5-5-261028"
+          ],
+          "schema": {
+            "images_above_1_5k": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "fr": "image",
+                "ja": "枚",
+                "ru": "изображение",
+                "vi": "ảnh",
+                "zh": "张",
+                "zh-TW": "張"
+              },
+              "description": {
+                "en": "Image generation unit price (above 1.5K)",
+                "zh": "图片生成单价（1.5K 以上）"
+              }
+            },
+            "images_above_2k": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "fr": "image",
+                "ja": "枚",
+                "ru": "изображение",
+                "vi": "ảnh",
+                "zh": "张",
+                "zh-TW": "張"
+              },
+              "description": {
+                "en": "Image generation surcharge unit price (above 2K)",
+                "zh": "图片生成补差单价（2K 以上）"
+              }
+            },
+            "images_up_to_1_5k": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "fr": "image",
+                "ja": "枚",
+                "ru": "изображение",
+                "vi": "ảnh",
+                "zh": "张",
+                "zh-TW": "張"
+              },
+              "description": {
+                "en": "Image generation unit price (1.5K and below)",
+                "zh": "图片生成单价（1.5K 及以下）"
+              }
+            },
+            "input_images": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "fr": "image",
+                "ja": "枚",
+                "ru": "изображение",
+                "vi": "ảnh",
+                "zh": "张",
+                "zh-TW": "張"
+              },
+              "description": {
+                "en": "Input image unit price",
+                "zh": "输入图片单价"
+              }
+            },
+            "layer_decomposition": {
+              "type": "boolean",
+              "description": {
+                "en": "Whether layer decomposition is enabled",
+                "zh": "是否开启图层拆分"
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "2K · 1 张",
+              "facts": {
+                "images_above_1_5k": 1,
+                "images_above_2k": 0,
+                "images_up_to_1_5k": 0,
+                "input_images": 0,
+                "layer_decomposition": false
+              }
+            },
+            {
+              "label": "1K · 1 张 · 2 张参考图",
+              "facts": {
+                "images_above_1_5k": 0,
+                "images_above_2k": 0,
+                "images_up_to_1_5k": 1,
+                "input_images": 2,
+                "layer_decomposition": false
+              }
+            },
+            {
+              "label": "图层拆分 · 2K 底图 + 4 层 1.5K",
+              "facts": {
+                "images_above_1_5k": 1,
+                "images_above_2k": 0,
+                "images_up_to_1_5k": 4,
+                "input_images": 1,
+                "layer_decomposition": true
+              }
+            },
+            {
+              "label": "2880×2880 · 1 张",
+              "facts": {
+                "images_above_1_5k": 1,
+                "images_above_2k": 1,
+                "images_up_to_1_5k": 0,
+                "input_images": 0,
+                "layer_decomposition": false
+              }
+            }
+          ]
+        },
+        {
+          "models": [
             "doubao-seedream-5-0-pro-260628",
-            "doubao-seedream-5-0-flash-260915"
+            "doubao-seedream-5-0-flash-260915",
+            "dola-seedream-5-0-pro-260628"
           ],
           "schema": {
             "images_above_1_5k": {
@@ -2211,19 +2484,58 @@
         "doubao-seedance-2-0-fast-260128",
         "doubao-seedance-2-0-mini-260615",
         "doubao-seedance-2-5-260628",
+        "doubao-seedance-2-5-flash-261115",
+        "doubao-seedance-2-6-261215",
+        "doubao-seedance-2-6-flash-261215",
+        "dreamina-seedance-2-0-260128",
+        "dreamina-seedance-2-0-fast-260128",
+        "dreamina-seedance-2-0-mini-260615",
+        "dreamina-seedance-2-5-260628",
+        "dreamina-seedance-2-5-flash-261115",
+        "dreamina-seedance-2-6-261215",
+        "dreamina-seedance-2-6-flash-261215",
         "doubao-seedream-5-5-261028",
         "doubao-seedream-5-0-pro-260628",
         "doubao-seedream-5-0-flash-260915",
         "doubao-seedream-5-0-lite-260128",
         "doubao-seedream-5-0-260128",
         "doubao-seedream-4-5-251128",
-        "doubao-seedream-4-0-250828"
+        "doubao-seedream-4-0-250828",
+        "dola-seedream-5-0-pro-260628",
+        "dola-seedream-5-5-261028"
       ],
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.5.1",
+      "latest": "1.6.0",
       "versions": [
+        {
+          "version": "1.6.0",
+          "path": "plugins/tasks/doubao/1.6.0/plugin.js",
+          "sha256": "fa17c743332339f81441a7b0789cbde11cd6bda897c8b7d7899fb4e78ce93f31",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/doubao/README.md",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/doubao/README.zh-CN.md",
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/doubao/1.6.0/CHANGELOG.md",
+            "sha256": "dca75c763ef827a6fab3bcc10bd217244f5b3014559efc20e2c6e20b2ccb1c32",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/doubao/1.6.0/CHANGELOG.zh-CN.md",
+                "sha256": "fd258465aa9ef4a4e0733241cdfc4dbf9076c14ccaf91df12863021eb9026868"
+              }
+            }
+          }
+        },
         {
           "version": "1.5.1",
           "path": "plugins/tasks/doubao/1.5.1/plugin.js",
@@ -2232,11 +2544,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
               }
             }
           },
@@ -2259,11 +2571,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
               }
             }
           },
@@ -2286,11 +2598,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
               }
             }
           },
@@ -2313,11 +2625,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
               }
             }
           },
@@ -2340,11 +2652,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
               }
             }
           },
@@ -2367,11 +2679,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
               }
             }
           },
@@ -2394,11 +2706,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
               }
             }
           },
@@ -2421,11 +2733,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
               }
             }
           }
@@ -2438,11 +2750,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
               }
             }
           }
@@ -2455,11 +2767,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "ed0f445e09e806e6b646940fcfbfc48090305ce4fa3890d673083da8a1a18728",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "7775fb16bb9b76468705c306a8333ab2c8de3263c1fcf017d89002a53f670030"
               }
             }
           }
@@ -2581,8 +2893,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "versions": [
+        {
+          "version": "1.2.1",
+          "path": "plugins/tasks/google/1.2.1/plugin.js",
+          "sha256": "cb3f28fe6b982526f499ecc2b32a0adfae99d0908cf59e9c805e5f17c1e2c5d6",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/google/README.md",
+            "sha256": "9e53b5ba9cdcb1d4eb02c2cd4a3d6ad22eccdcfed733a1c88f821cf50f54516f",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/google/README.zh-CN.md",
+                "sha256": "90d408a96c1536a2369521bd05cb70a6f16a833e13cf754e0c238191564bb856"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/google/1.2.1/CHANGELOG.md",
+            "sha256": "fcbc602f70dd3af7da5103d7486428c771467b262d4d8bf72951d0844eedd2b3",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/google/1.2.1/CHANGELOG.zh-CN.md",
+                "sha256": "921c7a2101211041120f85b56673e5fc770fa9d2738a361959325a44490cf856"
+              }
+            }
+          }
+        },
         {
           "version": "1.2.0",
           "path": "plugins/tasks/google/1.2.0/plugin.js",

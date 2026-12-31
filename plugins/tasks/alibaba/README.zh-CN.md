@@ -29,7 +29,7 @@ locale: zh-CN
 
 万相视频模型有 `happywan`、`wan3.0-video`、`wan3.0-video-prime`、`wan2.7-t2v`、`wan2.7-i2v`、`wan2.6-t2v`、`wan2.6-t2v-us`、`wan2.6-i2v`、`wan2.6-i2v-flash`、`wan2.6-i2v-us`、`wan2.5-t2v-preview`、`wan2.5-i2v-preview`、`wan2.2-t2v-plus`、`wan2.2-i2v-flash`、`wan2.2-i2v-plus`、`wan2.2-kf2v-flash`、`wan2.2-s2v`、`wanx2.1-t2v-plus`、`wanx2.1-t2v-turbo`、`wanx2.1-i2v-plus` 和 `wanx2.1-i2v-turbo`。
 万相图片模型有 `wan2.7-image-pro`、`wan2.7-image`、`wan2.6-image`、`wan2.6-t2i`、`wan2.5-t2i-preview`、`wan2.2-t2i-flash`、`wan2.2-t2i-plus`、`wanx2.1-t2i-turbo`、`wanx2.1-t2i-plus`、`wanx2.0-t2i-turbo`、`wan2.5-i2i-preview` 和 `wanx2.1-imageedit`。
-千问图像模型有 `qwen-image`、`qwen-image-plus`、`qwen-image-max`、`qwen-image-2.0`、`qwen-image-2.0-pro`、`qwen-image-3.0`、`qwen-image-3.0-pro`、`qwen-image-edit`、`qwen-image-edit-plus` 和 `qwen-image-edit-max`。Z-Image 模型是 `z-image-turbo`。
+千问图像模型有 `qwen-image`、`qwen-image-plus`、`qwen-image-max`、`qwen-image-2.0`、`qwen-image-2.0-pro`、`qwen-image-3.0`、`qwen-image-3.0-pro`、`qwen-image-3.5`、`qwen-image-edit`、`qwen-image-edit-plus` 和 `qwen-image-edit-max`。Z-Image 模型是 `z-image-turbo`。
 带日期的快照版本（例如 `wan2.7-t2v-2026-04-25`、`qwen-image-2.0-pro-2026-03-03`）与对应的基础模型用法相同。
 
 视频客户端轮询 `GET /v1/videos/{task_id}` 查看任务状态，完成后从 `GET /v1/videos/{task_id}/content` 下载视频。
@@ -56,8 +56,8 @@ DashScope 原生路径也可以加 `/ali` 前缀访问。
 
 - “图片生成单价”按图片张数计费。网关先按请求的 `n` 预扣（图文混排输出按 `max_images`），完成后按 DashScope 实际返回的张数结算。
 - “是否开启提示词改写”可以给开启了 `prompt_extend` 的 `z-image-turbo` 请求单独定价。
-- “输出图片档位”可以给 `qwen-image-3.0` 和 `qwen-image-3.0-pro` 的 1K、2K 输出分别设置价格。网关按 `size` 估算档位，没填 `size` 时按 2K 预扣，完成后按 DashScope 的返回结算。
-- “输入图片单价”按输入图片张数计费，适用于 `qwen-image-3.0` 和 `qwen-image-3.0-pro`。网关先按请求里的图片数计，完成后按 DashScope 返回的张数结算。
+- “输出图片档位”可以给 `qwen-image-3.0`、`qwen-image-3.0-pro` 和 `qwen-image-3.5` 的 1K、2K 输出分别设置价格。网关按 `size` 估算档位，没填 `size` 时按 2K 预扣，完成后按 DashScope 的返回结算。
+- “输入图片单价”按输入图片张数计费，适用于 `qwen-image-3.0`、`qwen-image-3.0-pro` 和 `qwen-image-3.5`。网关先按请求里的图片数计，完成后按 DashScope 返回的张数结算。
 
 ## 示例
 
@@ -84,5 +84,6 @@ curl -o video.mp4 https://your-gateway.example.com/v1/videos/{task_id}/content \
 - 时长设为 `-1` 时由万相 3.0 或 `happywan` 自己决定视频长度，其他模型会拒绝这个值。
 - `happywan` 支持 2 到 45 秒，分辨率可选 480p、720p 或 1080p，默认生成 5 秒的 1080p 视频。可单独提供首帧或尾帧，也可以同时提供首尾帧。不指定首尾帧时，最多可提供 50 张参考图、10 段参考视频和 10 段参考音频。
 - `/v1/videos` 的图片必须是 URL，上传文件会被拒绝。
+- `qwen-image-3.5` 最多接受 10 张参考图，`n` 最大为 6。图片请求可以用 `consistent_edit` 和 `force_rgba`。
 - OpenAI Images API 在全部图片生成后一次返回，不支持 `stream`。上传的单张图片不超过 10 MiB。
 - 千问图像和 Z-Image 模型走同步的 `multimodal-generation` 路径。`text2image` 和 `image2image` 上较早的万相图片模型以任务方式运行。

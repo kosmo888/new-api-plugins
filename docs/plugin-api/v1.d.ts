@@ -30,6 +30,8 @@ export interface HostUtils {
    * Response bodies may use up to 4 MiB each and 8 MiB in total, including bytes read from failed responses.
    * In a stage hook, the host streams each "[media:N]" ref used as a JSON string value in the body as that file's data URL, up to 8 refs and 32 MiB of file data per body. */
   fetch(request: FetchRequest): FetchResponse;
+  /** login and refresh hooks only: verifies an OIDC ID token against the issuer's discovery metadata and JWKS over verified-TLS HTTPS on the channel Base URL host or allowedHosts, and returns the verified claims object. */
+  verifyOIDCIdToken(idToken: string, options: OIDCVerifyOptions): Record<string, JSONValue>;
   /** new-api only: outbound hooks only, runs the new-api channel parameter override language on body, with conditions reading ctx. A return_error operation comes back as reject. On a host without it, it is missing or throws "utils.paramOverride is not available on this host". */
   paramOverride?(body: Readonly<Record<string, JSONValue>>, override: Readonly<Record<string, JSONValue>>): {body: Record<string, JSONValue>; headers?: {set?: Record<string, string>; remove?: string[]}} | {reject: {code: string; message: string}};
   /** Stage hooks only: the request's files in body order, then the file parts of a form body. The host never downloads a file the request only names. */
@@ -56,6 +58,7 @@ export interface KeywordsSummary {count: number; longest: number}
 export interface FetchRequest {url: string; method?: "GET" | "HEAD" | "POST"; headers?: Record<string, string>; body?: string; responseType?: "json" | "bytes"}
 /** headers holds the first value of each header under its canonical name; body is parsed JSON when the response parses, otherwise text, and "" for HEAD; with responseType "bytes" it is an ArrayBuffer of the response bytes. */
 export interface FetchResponse {status: number; headers: Record<string, string>; body: JSONValue | string | ArrayBuffer}
+export interface OIDCVerifyOptions {issuer: string; clientId: string; nonce?: string; accessToken?: string}
 declare global {const utils: HostUtils;}
 export type SigningInput = string | ArrayBuffer | ArrayBufferView;
 /** Lowercase hex, padded base64, unpadded base64url, or an ArrayBuffer. */
@@ -130,7 +133,7 @@ export interface RelayRoute {incoming_path: string; upstream_path: string; conve
 /** One field of an instance config: a JSON Schema subset. title is required; nesting is at most 4 levels; unit, visibleWhen and every format but url are form hints that never change the check, the defaults or the config. A non-empty url value must be an absolute http(s) URL without credentials or fragment, and its host is one utils.fetch may address in ingress, egress, reply and report; password marks a secret the form hides. The form shows a slider for an integer field whose minimum and maximum are both set and at most 100 apart. */
 export interface ConfigField {type: "string" | "number" | "integer" | "boolean" | "array" | "object"; title: LocalizedText; description?: LocalizedText; default?: JSONValue; examples?: readonly JSONValue[]; enum?: readonly (string | number)[]; enumTitles?: readonly LocalizedText[]; minimum?: number; maximum?: number; /** number and integer fields: byte values get a KB/MB choice (1000-based, stored in bytes), the others a suffix. */ unit?: "byte" | "pixel" | "character" | "second"; minLength?: number; maxLength?: number; /** RE2 regular expression. */ pattern?: string; /** string: textarea, regex, url, password, keywords (a property of the schema itself only); object: json. */ format?: "textarea" | "regex" | "url" | "password" | "keywords" | "json"; items?: ConfigField; minItems?: number; maxItems?: number; uniqueItems?: boolean; properties?: Readonly<Record<string, ConfigField>>; required?: readonly string[]; /** meta.channelConfig only, on an object field without properties: a value per model, keyed by model name. A string, number, integer or boolean field without default or visibleWhen. */ additionalProperties?: ConfigField; /** A property only, not an items field: shown while every named sibling property (string, number, integer or boolean) holds one of the listed values. Values must be valid for that sibling; lists are non-empty without repeats. API responses always write lists. */ visibleWhen?: Readonly<Record<string, string | number | boolean | readonly (string | number | boolean)[]>>}
 /** The schema of a request processing instance's config. Without it the config is {}. */
-/** Request processing part only. models: at most 100 names of 1 to 128 characters, matched like an instance's models. channelTypes: at most 64 new-api channel type numbers; other hosts ignore them. An empty or missing list leaves that side open. */
+/** Request processing part only. Up to 100 exact names or re: expressions of 1 to 128 characters each match the full client model or its base. The host checks the declared and confirmed scopes independently. Up to 64 new-api channel type numbers restrict channels on new-api hosts. An empty or missing list leaves that side open. */
 export interface TransformScope {models?: readonly string[]; channelTypes?: readonly number[]}
 export interface ConfigSchema {type: "object"; properties: Readonly<Record<string, ConfigField>>; required?: readonly string[]}
 /** A plugin has a task part when it exports buildSubmitRequest, which needs models and fetchMode, a provider part when relay is not empty, and a request processing part when it exports ingress, request, outbound, egress, reply or report. A provider without a task part may declare native read routes, but no task fields. */
@@ -199,8 +202,8 @@ export interface CredentialHookContext {baseUrl: string; credential: JSONValue |
 export interface PluginLoginContext {baseUrl: string; /** The channel config with its defaults. */ config: Readonly<Record<string, JSONValue>>; /** The data of the credential being replaced, on a new login. */ credential?: JSONValue; /** Values the host generated for this login; session is the last step's session, at most 16 KiB. */ login: {state: string; nonce: string; codeVerifier: string; codeChallenge: string; codeChallengeMethod: "S256"; redirectUri: string; session: JSONValue | null}}
 export type LoginInput = null | {callback: Readonly<Record<string, string>>} | {poll: true} | {fields: Readonly<Record<string, string>>};
 export interface LoginField {name: string; label: LocalizedText; type?: "text" | "password" | "textarea"; required?: boolean; placeholder?: LocalizedText; description?: LocalizedText}
-/** What a finished login and a refresh return. expiresAt is unix seconds. */
-export interface CredentialResult {credential: JSONValue; headers?: Record<string, string>; query?: Record<string, string>; expiresAt?: number; accountId?: string; label?: string}
+/** What a finished login and a refresh return. expiresAt and refreshNotBefore are unix seconds. */
+export interface CredentialResult {credential: JSONValue; headers?: Record<string, string>; query?: Record<string, string>; expiresAt?: number; refreshNotBefore?: number; accountId?: string; label?: string}
 /** session stays on the gateway and is read back as ctx.login.session: omitted keeps it, null clears it. interval and expiresIn are whole seconds from 1 to 3600. */
 export type LoginStep =
   | {type: "redirect"; url: string; issuer?: string; session?: JSONValue}
@@ -210,8 +213,8 @@ export type LoginStep =
   | {type: "fields"; fields: readonly LoginField[]; session?: JSONValue}
   | ({type: "done"} & CredentialResult);
 export declare function login(ctx: PluginLoginContext, input: LoginInput): LoginStep;
-/** {relogin: true} marks the credential as needing a new login and disables it; a throw is a temporary failure. */
-export declare function refresh(ctx: CredentialHookContext): CredentialResult | {relogin: true};
+/** {relogin: true} marks the credential as needing a new login and disables it; optional non-null credential replaces stored data while clearing headers/query/expiry. A throw is a temporary failure. */
+export declare function refresh(ctx: CredentialHookContext): CredentialResult | {relogin: true; credential?: Exclude<JSONValue, null>};
 export declare function revoke(ctx: CredentialHookContext): unknown;
 /** Runs on every upstream request of the channel, after the header overrides. bodySha256 is the hex SHA-256 of the body. */
 export declare function signRequest(ctx: CredentialHookContext, request: {method: string; url: string; headers: Readonly<Record<string, string>>; bodySha256: string}): {headers?: Record<string, string>; query?: Record<string, string>};
@@ -242,9 +245,9 @@ export type WebSocketMessage = string | {bodyBase64: string};
 export interface WebSocketRequest {path?: string; url?: string; headers?: Record<string, string>; protocols?: readonly string[]; messages?: readonly WebSocketMessage[]}
 /** Built-in tool calls by tool name, billed at the model's tool prices: at most 64 names, each count 0 to 10000. */
 export type ToolCounts = Readonly<Record<string, number>>;
-/** state is the ctx.state of the hooks that read the response. */
+/** state is the ctx.state of the hooks that read the response. Returning {error} rejects the client request with status 400..499 (default 400) before sending anything upstream. */
 export declare function convertRequest(ctx: ConvertContext, request: {body: JSONValue; model: string; stream: boolean} | {form: ConvertRequestForm; model: string; stream: boolean}):
-  (UpstreamRequest & {state?: JSONValue}) | {websocket: WebSocketRequest; state?: JSONValue};
+  (UpstreamRequest & {state?: JSONValue}) | {websocket: WebSocketRequest; state?: JSONValue} | {error: ConvertError};
 /** The gateway error a converter hook makes of a vendor error. status is 400 to 599; message is cut at 4096 characters, type and code at 256. */
 export interface ConvertError {status?: number; message: string; type?: string; code?: string}
 /** Receives every status, with a text body as body and any other as bodyBase64. {body} or {bodyBase64} is for a 2xx response only, with contentType application/json by default; a non-2xx response without {error} or next keeps its own status and body. next sends one more request, whatever the status, at most 32 after the first; delayMs waits up to 10000 ms first. ctx.state is the state of the request whose response this is. On /v1/models, {body} is an OpenAI model list, next the next page, and {error} fails the fetch with its message. */

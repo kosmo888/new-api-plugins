@@ -54,6 +54,9 @@ query is redacted before request logging.
 See [native reads](./v1.md#native-reads) for GET routes that create no task,
 [provider routes](./v1.md#relay-routes) for protocol converters and per-channel switches, and
 [request processing](./v1.md#request-processing-part) for hooks and [plugin scope](./v1.md#plugin-scope).
+For provider sign-in, see [OIDC ID token verification](./v1.md#verifying-oidc-id-tokens-with-utilsverifyoidcidtoken)
+and [credential refresh](./v1.md#refresh-and-revoke). The [reply check](./v1.md#reply-check)
+section explains how disabled checks appear in live traffic and dry runs.
 The v1 reference also covers [model usage profiles](./v1.md#usage-profiles-by-model),
 [host capabilities and concurrency limits](./v1.md#host-utilities-and-capabilities), and
 [immediate completion and submission streams](./v1.md#immediate-completion-and-submission-streams).
