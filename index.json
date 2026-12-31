@@ -5040,16 +5040,50 @@
       ],
       "usageProfiles": null,
       "models": [
+        "jev",
         "jev-1.14.0",
         "jev-1.13.0",
         "jev-latest",
-        "jev-preview"
+        "jev-preview",
+        "clef:27b",
+        "clef-2:35b-a3b",
+        "@cf/cloudflare/clef-2",
+        "@cf/cloudflare/clef-flash",
+        "@cf/cloudflare/clef-omni",
+        "@cf/cloudflare/clef",
+        "clef-2",
+        "clef-flash",
+        "clef-omni",
+        "clef"
       ],
       "task": true,
       "provider": true,
       "transform": false,
-      "latest": "1.3.0",
+      "latest": "1.3.2",
       "versions": [
+        {
+          "version": "1.3.2",
+          "path": "plugins/tasks/typesafe/1.3.2/plugin.js",
+          "sha256": "32e6bfc30f9e2d8f2adc0b6e62cf06b64dd098cf490c0e2918901bc85153eec2",
+          "minApiVersion": 1,
+          "kind": "task",
+          "baseUrl": "https://api.typesafe.ai",
+          "auth": "api_key",
+          "readme": {
+            "path": "plugins/tasks/typesafe/README.md",
+            "sha256": "29a2f88898a4d35bf3643defc59a4c690d776e1ecaf39ed22c774f4300323fe5",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/typesafe/README.zh-CN.md",
+                "sha256": "f4ba4a5efb38b91664c300e16705b9dcb2f5167cd17c21e36baa55e629a7fd7a"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/typesafe/1.3.2/CHANGELOG.md",
+            "sha256": "51d47a39fdd59cab7afd30937b1cde56e8ac9b687b95998b51e138233f087cdb"
+          }
+        },
         {
           "version": "1.3.0",
           "path": "plugins/tasks/typesafe/1.3.0/plugin.js",
@@ -5060,11 +5094,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/typesafe/README.md",
-            "sha256": "b77cb670ac24048968b9c8974efc6b1994ffdd84e4a1eb5fc855ea34af01b961",
+            "sha256": "29a2f88898a4d35bf3643defc59a4c690d776e1ecaf39ed22c774f4300323fe5",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/typesafe/README.zh-CN.md",
-                "sha256": "526d2bc020168d0028ada6abc2be726700ca3afb08e4ab44c44bcb340e27349b"
+                "sha256": "f4ba4a5efb38b91664c300e16705b9dcb2f5167cd17c21e36baa55e629a7fd7a"
               }
             }
           },
@@ -5089,11 +5123,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/typesafe/README.md",
-            "sha256": "b77cb670ac24048968b9c8974efc6b1994ffdd84e4a1eb5fc855ea34af01b961",
+            "sha256": "29a2f88898a4d35bf3643defc59a4c690d776e1ecaf39ed22c774f4300323fe5",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/typesafe/README.zh-CN.md",
-                "sha256": "526d2bc020168d0028ada6abc2be726700ca3afb08e4ab44c44bcb340e27349b"
+                "sha256": "f4ba4a5efb38b91664c300e16705b9dcb2f5167cd17c21e36baa55e629a7fd7a"
               }
             }
           },
@@ -5118,11 +5152,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/typesafe/README.md",
-            "sha256": "b77cb670ac24048968b9c8974efc6b1994ffdd84e4a1eb5fc855ea34af01b961",
+            "sha256": "29a2f88898a4d35bf3643defc59a4c690d776e1ecaf39ed22c774f4300323fe5",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/typesafe/README.zh-CN.md",
-                "sha256": "526d2bc020168d0028ada6abc2be726700ca3afb08e4ab44c44bcb340e27349b"
+                "sha256": "f4ba4a5efb38b91664c300e16705b9dcb2f5167cd17c21e36baa55e629a7fd7a"
               }
             }
           },
@@ -5147,11 +5181,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/typesafe/README.md",
-            "sha256": "b77cb670ac24048968b9c8974efc6b1994ffdd84e4a1eb5fc855ea34af01b961",
+            "sha256": "29a2f88898a4d35bf3643defc59a4c690d776e1ecaf39ed22c774f4300323fe5",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/typesafe/README.zh-CN.md",
-                "sha256": "526d2bc020168d0028ada6abc2be726700ca3afb08e4ab44c44bcb340e27349b"
+                "sha256": "f4ba4a5efb38b91664c300e16705b9dcb2f5167cd17c21e36baa55e629a7fd7a"
               }
             }
           },

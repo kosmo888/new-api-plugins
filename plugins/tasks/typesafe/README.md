@@ -24,6 +24,10 @@ Answers typed questions about text, data or images with TypeSafe System One and 
 
 A channel model mapping may send a Jev model to another model name, for example mapping `jev-1.13.0` to `clef-flash:latest` on an Ollama System One endpoint.
 
+For compatibility with older deployments, the plugin also declares the legacy model names `jev`, `clef:27b`, `clef-2:35b-a3b`, `clef-2`, `clef-flash`, `clef-omni`, `clef`, and the `@cf/cloudflare/clef*` names. Map them to the actual upstream model in the channel model mapping.
+
+Because the relay route used for channel testing serves all models on the channel, configure a plugin-specific task price for `typesafe::<model>` when upgrading an existing channel (using the plugin's `input_tokens` usage, e.g. `u("input_tokens") * 0.042 / 1000000`).
+
 The official TypeSafe SDKs work with the gateway root as their base URL.
 Questions use the types `choice`, `score`, `noul` and `box`.
 Images go in `assets`, as base64 in JSON or as file parts that the SDKs upload. The plugin adds TypeSafe's image header to these requests.

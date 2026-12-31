@@ -23,6 +23,10 @@ locale: zh-CN
 
 渠道模型映射可以把 Jev 模型转发成其他模型名，例如在 Ollama 的 System One 接口上把 `jev-1.13.0` 映射成 `clef-flash:latest`。
 
+为了兼容早期部署，插件同时声明了历史模型名 `jev`、`clef:27b`、`clef-2:35b-a3b`、`clef-2`、`clef-flash`、`clef-omni`、`clef` 以及 `@cf/cloudflare/clef*`；请在渠道模型映射中把它们映射到真实上游模型。
+
+由于渠道测试使用的转发路由会服务渠道上的所有模型，升级已有渠道时请为 `typesafe::<模型名>` 配置插件任务价格（使用插件的 `input_tokens` 用量，例如 `u("input_tokens") * 0.042 / 1000000`）。
+
 TypeSafe 官方 SDK 把网关根地址设为 base URL 即可使用。
 问题类型有 `choice`、`score`、`noul` 和 `box`。
 图片放在 `assets` 里，可以在 JSON 中用 base64，也可以由 SDK 以文件形式上传。插件会为这类请求加上 TypeSafe 的图片请求头。
